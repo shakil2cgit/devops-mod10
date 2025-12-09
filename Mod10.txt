@@ -1,0 +1,126 @@
+Module 10 Project_10
+Assignment: Zero Downtime Kubernetes Deployments with Blue-Green, Canary, and Rolling Update Strategies
+
+ 
+
+Objective:
+
+Create a containerized web application, push it to Docker Hub, and deploy it to Kubernetes using Blue-Green, Canary, and Rolling Update strategies. Each deployment strategy must ensure zero downtime during updates to the latest Docker image tag.
+
+ 
+
+Prerequisites:
+
+- Docker Hub account
+
+- Kubernetes cluster (Minikube, kind, or cloud-based)
+
+- Installed tools:
+
+kubectl
+
+docker
+
+helm (optional)
+
+argocd (if using Argo CD/Rollouts)
+
+ 
+
+Part 1: Create and Push Your Docker Image
+
+1. Build a simple web application that clearly displays its version (e.g., “Version 1”).
+
+2.. Containerize the app using a Dockerfile.
+
+3. Push two versions to Docker Hub:
+
+- v1
+
+- v2
+
+- Also push each version as latest when applicable.
+
+ Part 2: Blue-Green Deployment
+
+1. Create two Kubernetes Deployments:
+
+- blue using image v1
+
+- green using image v2
+
+2. Create a Service that points initially to blue.
+
+3. Update the Service selector to point to green to simulate production switch.
+
+4. Ensure the switch happens with zero downtime.
+
+ 
+
+Part 3: Rolling Update Deployment
+
+1. Create a standard Kubernetes Deployment using the latest image.
+
+2. Configure the strategy for a rolling update:
+
+- Use maxSurge and maxUnavailable to ensure zero downtime.
+
+3. Simulate an update:
+
+- Push a new version to Docker Hub as latest.
+
+- Update the deployment and observe the update behavior.
+
+ 
+
+Part 4: Canary Deployment (Optional but Recommended)
+
+1. Install Argo Rollouts in your cluster.
+
+2. Convert your Deployment to a Rollout resource.
+
+3. Define a Canary strategy with gradual traffic shift and pause steps.
+
+4. Push a new image version to Docker Hub as latest.
+
+5. Trigger the rollout and monitor the canary steps.
+
+ 
+
+Deliverables
+
+Submit the following:
+
+·   A public GitHub repo containing:
+
+Source code of the web app
+
+Dockerfile
+
+Kubernetes manifests for all three strategies
+
+·   Docker Hub image link
+
+·   Screenshot or video proof of:
+
+Each deployment strategy in action
+
+Zero downtime (demonstrated via curl/browser output)
+
+Argo Rollouts status if used
+
+·   A short report (Markdown or PDF) explaining:
+
+How each deployment strategy was implemented
+
+How zero downtime was achieved
+
+ 
+
+ 
+
+Bonus (Optional):
+
+·   Integrate GitHub Actions to build and push Docker images automatically on code change.
+
+·   Add a basic health check endpoint to your app.
